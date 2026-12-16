@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "com.satumotion/satumotion-mcp",
+  "title": "SatuMotion Animated Explainer Video Studio",
+  "description": "Deterministic 1080p 60fps 2D, 2.5D, and 3D animated explainer video rendering for AI agents. Search 12,550+ assets, 1,200 cameras, quote credits, and render MP4s over Streamable HTTP.",
+  "websiteUrl": "https://satumotion.com/mcp",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/satuapps/satumotion-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://satumotion.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer API key minted at https://satumotion.com/dashboard (format: Bearer stm_live_...)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
