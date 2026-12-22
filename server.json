@@ -2,9 +2,16 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.satumotion/satumotion-mcp",
   "title": "SatuMotion Animated Explainer Video Studio",
-  "description": "Deterministic 1080p 60fps 2D & 3D animated explainer video studio (12,550+ assets, 1,200 cameras).",
+  "description": "Deterministic 1080p 60fps 2D and 3D explainer videos (26,482+ assets, 25 styles, 1,200 cameras).",
   "websiteUrl": "https://satumotion.com/mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "icons": [
+    {
+      "src": "https://satumotion.com/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/satuapps/satumotion-mcp",
     "source": "github"
