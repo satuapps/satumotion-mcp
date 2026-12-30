@@ -2,9 +2,9 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.satumotion/satumotion-mcp",
   "title": "SatuMotion Animated Films",
-  "description": "Order finished animated films from a description: script and price first, MP4 after you approve.",
+  "description": "Order finished animated films from a description. You approve the price first, then get the MP4.",
   "websiteUrl": "https://satumotion.com/mcp",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "icons": [
     {
       "src": "https://satumotion.com/icon-512.png",
