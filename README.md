@@ -2,20 +2,30 @@
 
 [![mcptry](https://mcptry.com/badge/com.satumotion/satumotion-mcp)](https://mcptry.com/servers/com.satumotion/satumotion-mcp)
 
-Create deterministic 2D and 3D animated explainers from Claude Code, Claude Desktop, Cursor, Windsurf, Codex, OpenCode, or n8n. The `full` profile exports **1080p at 60 fps** in landscape (`16:9`) or portrait (`9:16`).
+Order a finished animated film from a description in Claude Code, Claude Desktop, Cursor, Windsurf, Codex, OpenCode or n8n. The agent shows you the script and the price in Credits first and brings the MP4 after your approval: 15 to 60 seconds, landscape (`16:9`) or portrait (`9:16`), 480p to 4K, narrated in English or Indonesian or without a narrator.
 
 - **Hosted Streamable HTTP Endpoint:** `https://satumotion.com/mcp`
 - **Discovery Manifest:** `https://satumotion.com/.well-known/mcp.json`
 - **Interactive Config Generator:** [satumotion.com/tools/mcp-config-generator](https://satumotion.com/tools/mcp-config-generator)
-- **Live Asset Explorer (26,482+ assets):** [satumotion.com/atlas](https://satumotion.com/atlas)
+- **Live Asset Explorer (more than 26,000 assets):** [satumotion.com/atlas](https://satumotion.com/atlas)
 - **Directory listings:** [MCP Try](https://mcptry.com/servers/com.satumotion/satumotion-mcp) and [MCP Servers](https://mcpservers.org/servers/satumotion-com-mcp)
 - **2026 Video Generation Cost Benchmark:** [satumotion.com/research/video-generation-cost-benchmark-2026](https://satumotion.com/research/video-generation-cost-benchmark-2026)
 
-## From storyboard to export
+## Order a film
 
-1. Search **26,482+ assets** and **1,200 camera presets** for the IDs to use in your shots.
+1. Describe the film. The agent calls `satumotion_create_film` and gets a `film_id` at once.
+2. It asks `satumotion_get_film` until the script, a picture of each scene and the price are there. Seven films that we timed in December 2026 took 6 minutes and 21 seconds on average.
+3. You say yes. `satumotion_confirm_film` reserves the Credits (8 per second at 1080p) and `satumotion_get_film` returns the MP4 link. For a change, use `satumotion_revise_film` instead.
+
+Try: *Make a 20 second film in 16:9 that explains why the ground smells good after rain. Show me the script and the price before you confirm.*
+
+See finished films with the orders behind them: [prompt examples](https://satumotion.com/guides/ai-animation-prompt-examples).
+
+## Or build your own storyboard
+
+1. Search **more than 26,000 assets** and **1,200 camera presets** for the IDs to use in your shots.
 2. Choose from **25 visual styles** with `satumotion_list_styles`. Create a storyboard from a topic, a script, or explicit shots. Review it in [Studio](https://satumotion.com/studio).
-3. Call `satumotion_quote_render` to check the cost in Credits. On the free plan, choose one aspect ratio and a duration of up to 30 seconds. A 30-second `full` export with standard narration costs 300 Credits before discounts.
+3. Call `satumotion_quote_render` to check the cost in Credits. On the free plan, choose one aspect ratio and a duration of up to 30 seconds. A 30-second 1080p export with standard narration costs 240 Credits.
 4. After approval, call `satumotion_render_video` with the quoted settings. Reuse the same idempotency key on retries. Poll `satumotion_get_render` for the result.
 
 ## Quick Setup (Zero Local Binary Needed)
@@ -30,7 +40,23 @@ claude mcp add --transport http satumotion https://satumotion.com/mcp \
   --header "Authorization: Bearer stm_live_YOUR_API_KEY"
 ```
 
-### Claude Desktop / Cursor
+### Claude Desktop
+
+Claude Desktop starts local programs from its configuration file, so use the free bridge [mcp-remote](https://github.com/punkpeye/mcp-remote) (needs Node.js):
+
+```json
+{
+  "mcpServers": {
+    "satumotion": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://satumotion.com/mcp", "--header", "Authorization:${AUTH_HEADER}"],
+      "env": { "AUTH_HEADER": "Bearer stm_live_YOUR_API_KEY" }
+    }
+  }
+}
+```
+
+### Cursor
 ```json
 {
   "mcpServers": {
@@ -60,13 +86,18 @@ claude mcp add --transport http satumotion https://satumotion.com/mcp \
 }
 ```
 
-## Exposed MCP Tools (8 Production Tools)
+## MCP tools (13)
 
 | Tool | Purpose |
 | :--- | :--- |
+| `satumotion_create_film` | Order a film from a description. Nothing is charged yet |
+| `satumotion_get_film` | Follow a film: script, pictures, price and finished files |
+| `satumotion_revise_film` | Describe a change. The new version has its own price |
+| `satumotion_confirm_film` | Approve the price, reserve the Credits and make the MP4 |
+| `satumotion_retry_film` | See the price again after a failed export |
 | `satumotion_account_status` | Check the account plan, available and reserved Credits, and active renders |
 | `satumotion_list_styles` | List visual styles, sets, shot controls, render profiles, and narration options |
-| `satumotion_search_assets` | Search 26,482+ assets by keyword or collection |
+| `satumotion_search_assets` | Search more than 26,000 assets by keyword or collection |
 | `satumotion_search_cameras` | Search 1,200 camera presets by keyword or motion family |
 | `satumotion_create_storyboard` | Generate or assemble a validated multi-shot storyboard project |
 | `satumotion_quote_render` | Calculate the export cost without reserving Credits |

@@ -1,10 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.satumotion/satumotion-mcp",
-  "title": "SatuMotion Animated Explainer Video Studio",
-  "description": "Deterministic 1080p 60fps 2D and 3D explainer videos (26,482+ assets, 25 styles, 1,200 cameras).",
+  "title": "SatuMotion Animated Films",
+  "description": "Order finished animated films from a description: script and price first, MP4 after you approve.",
   "websiteUrl": "https://satumotion.com/mcp",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "icons": [
     {
       "src": "https://satumotion.com/icon-512.png",
